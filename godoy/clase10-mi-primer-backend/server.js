@@ -38,6 +38,12 @@ app.post('/api/productos', (req, res) => {
     .run(nombre, categoria, precio);
   res.status(201).json({ id: info.lastInsertRowid, nombre, categoria, precio });
 });
+// GET por id: obtener un producto específico
+app.get('/api/productos/:id', (req, res) => {
+  const producto = db.prepare('SELECT * FROM productos WHERE id = ?').get(req.params.id);
+  if (!producto) return res.status(404).json({ error: 'No existe' });
+  res.json(producto);
+});
 
 // PUT: actualizar un producto
 app.put('/api/productos/:id', (req, res) => {
